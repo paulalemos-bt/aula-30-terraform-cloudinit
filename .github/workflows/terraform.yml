@@ -1,0 +1,52 @@
+name: "Terraform CI/CD - Aula 30"
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+    inputs:
+      apply_changes:
+        description: "Autorizar execução do terraform apply? (digite 'sim')"
+        required: true
+        default: "nao"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    name: "Validar, Planejar e Aplicar"
+    runs-on: ubuntu-latest
+
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_REGION: "us-east-1"
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+
+      - name: Inicializar Terraform
+        run: terraform init
+
+      - name: Verificar formatação (fmt)
+        run: terraform fmt -check
+
+      - name: Validar configuração (validate)
+        run: terraform validate
+
+      - name: Gerar plano de execução (plan)
+        run: terraform plan -no-color
+
+      - name: Aplicar infraestrutura (controlado)
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.apply_changes == 'sim'
+        run: terraform apply -auto-approve

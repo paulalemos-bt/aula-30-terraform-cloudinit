@@ -1,0 +1,35 @@
+#cloud-config
+
+# Define o hostname da instância Linux
+hostname: servidor-devops-aula30
+fqdn: servidor-devops-aula30.local
+manage_etc_hosts: true
+
+# Atualiza os índices de pacotes
+package_update: true
+package_upgrade: false
+
+# Instala os pacotes necessários (Docker e Nginx)
+packages:
+  - nginx
+  - docker.io
+  - curl
+
+# Comandos executados após a instalação dos pacotes
+runcmd:
+  # Habilita e inicia o serviço do Nginx
+  - systemctl enable nginx
+  - systemctl start nginx
+
+  # Habilita e inicia o serviço do Docker
+  - systemctl enable docker
+  - systemctl start docker
+
+  # Adiciona o usuário padrão 'ubuntu' ao grupo docker
+  - usermod -aG docker ubuntu
+
+  # Cria uma página inicial no Nginx para validar o provisionamento
+  - echo "<h1>Aula 30 - Terraform + Cloud-Init + GitHub Actions funcionando!</h1>" > /var/www/html/index.html
+
+# Mensagem gravada ao finalizar a execução do Cloud-Init
+final_message: "Configuração inicial do Cloud-Init concluída com sucesso em $UPTIME segundos."
