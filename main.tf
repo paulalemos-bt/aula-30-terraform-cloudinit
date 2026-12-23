@@ -13,7 +13,6 @@ provider "aws" {
   region = var.aws_region
 }
 
-# Grupo de Segurança liberando SSH (22) e HTTP (80 para o Nginx)
 resource "aws_security_group" "web_sg" {
   name        = "${var.project_name}-sg"
   description = "Permite acesso SSH e HTTP"
@@ -47,14 +46,12 @@ resource "aws_security_group" "web_sg" {
   }
 }
 
-# Instância EC2 recebendo o user-data.yaml (Cloud-Init)
 resource "aws_instance" "web_server" {
-  ami                         = "ami-0cf10cdf9fcd62d37" # Ubuntu 22.04 LTS (us-east-2 / Ohio)
+  ami                         = "ami-0cf10cdf9fcd62d37"
   instance_type               = var.instance_type
   vpc_security_group_ids      = [aws_security_group.web_sg.id]
   associate_public_ip_address = true
 
-  # Entrega o arquivo user-data.yaml para o Cloud-Init
   user_data = file("${path.module}/user-data.yaml")
 
   tags = {
