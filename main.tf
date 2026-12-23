@@ -47,7 +47,7 @@ resource "aws_security_group" "web_sg" {
 }
 
 resource "aws_instance" "web_server" {
-  ami                         = "ami-0cf10cdf9fcd62d37"
+  ami                         = "ami-03a112ae6a00795ec"
   instance_type               = var.instance_type
   vpc_security_group_ids      = [aws_security_group.web_sg.id]
   associate_public_ip_address = true
