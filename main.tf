@@ -14,7 +14,7 @@ provider "aws" {
 }
 
 resource "aws_security_group" "web_sg" {
-  name        = "${var.project_name}-sg-v4"
+  name        = "${var.project_name}-sg-v5"
   description = "Permite acesso SSH e HTTP"
 
   ingress {
@@ -47,7 +47,7 @@ resource "aws_security_group" "web_sg" {
 }
 
 resource "aws_instance" "web_server" {
-  ami                         = "ami-03a112ae6a00795ec"
+  ami                         = "NOVA_AMI_AQUI"
   instance_type               = var.instance_type
   vpc_security_group_ids      = [aws_security_group.web_sg.id]
   associate_public_ip_address = true
