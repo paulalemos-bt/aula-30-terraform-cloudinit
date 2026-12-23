@@ -13,22 +13,6 @@ provider "aws" {
   region = var.aws_region
 }
 
-# Busca automaticamente a AMI mais recente do Ubuntu 22.04 LTS
-data "aws_ami" "ubuntu" {
-  most_recent = true
-  owners      = ["099720109477"] # Canonical
-
-  filter {
-    name   = "name"
-    values = ["ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-*"]
-  }
-
-  filter {
-    name   = "virtualization-type"
-    values = ["hvm"]
-  }
-}
-
 # Grupo de Segurança liberando SSH (22) e HTTP (80 para o Nginx)
 resource "aws_security_group" "web_sg" {
   name        = "${var.project_name}-sg"
@@ -65,7 +49,7 @@ resource "aws_security_group" "web_sg" {
 
 # Instância EC2 recebendo o user-data.yaml (Cloud-Init)
 resource "aws_instance" "web_server" {
-  ami                         = data.aws_ami.ubuntu.id
+  ami                         = "ami-0cf10cdf9fcd62d37" # Ubuntu 22.04 LTS (us-east-2 / Ohio)
   instance_type               = var.instance_type
   vpc_security_group_ids      = [aws_security_group.web_sg.id]
   associate_public_ip_address = true
