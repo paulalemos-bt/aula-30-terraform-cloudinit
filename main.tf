@@ -14,7 +14,7 @@ provider "aws" {
 }
 
 resource "aws_security_group" "web_sg" {
-  name        = "${var.project_name}-sg-v6"
+  name        = "${var.project_name}-sg-v7"
   description = "Permite acesso SSH e HTTP"
 
   ingress {
